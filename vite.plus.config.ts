@@ -27,16 +27,18 @@ function mushroomPlusRename(): Plugin {
   };
 }
 
-export default mergeConfig(
-  baseConfig,
-  defineConfig({
-    plugins: [mushroomPlusRename()],
-    build: {
-      lib: {
-        entry: "src/mushroom-plus.ts",
-        formats: ["es"],
-        fileName: () => "mushroom-plus.js",
+export default defineConfig((env) =>
+  mergeConfig(
+    baseConfig(env),
+    defineConfig({
+      plugins: [mushroomPlusRename()],
+      build: {
+        lib: {
+          entry: "src/mushroom-plus.ts",
+          formats: ["es"],
+          fileName: () => "mushroom-plus.js",
+        },
       },
-    },
-  })
+    })
+  )
 );

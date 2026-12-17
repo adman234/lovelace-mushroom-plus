@@ -18,5 +18,7 @@ jobs:
               run: npm ci
             - name: Build
               run: npm run build
+            - name: Build split
+              run: npm run build:split
             - name: Build Mushroom Plus
               run: npm run build:plus
